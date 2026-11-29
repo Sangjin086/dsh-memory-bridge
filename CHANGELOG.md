@@ -1,5 +1,18 @@
 # 更新日志
 
+## v0.4.1
+
+- 新增浏览器半侧设置页（左侧导航「记忆桥接」）：15 项配置全部可视化，保存即生效、无需重启。
+- Config schema 全字段标 `volatile`——DSH 0.1.7+ 的 SettingsForms 只投影 volatile 字段，此前正是因此设置页不显示。
+- 设置读写走插件自有 route `/dsh-memory-bridge/api`（带同源信任栅栏），经服务端 settings.describe / replace 持久化，绕开 settingsScope 非 loopback 不落盘的限制。
+
+## v0.4.0
+
+- 新增桌宠流水自动提炼（可选、默认关）：capture 攒够 `distillBatchSize` 条问答后，调一次模型把要点提炼进独立的 `pet-memory.md`。
+- 提炼只写桥接自己的记忆文件，绝不写 MEMORY.md / 每日日志（那两处归 memory-palace 维护，直写会被覆盖或重排）。
+- 新增配置项：`distillEnabled`、`distillBatchSize`、`distillMemoryFile`；关闭时保持纯本地、不调模型、不烧 token。
+- 依赖上把 `@deepseek-ai/dsh-llm` 声明为可选 peer（与 dsh-pet 同源），拿不到时提炼静默降级。
+
 ## v0.3.1
 
 - 移除本机专属的数据目录回退分支：`DSH_HOME` 未设置时回落当前用户主目录下的 `.dsh`。
