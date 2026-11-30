@@ -69,7 +69,7 @@ dsh-pet 在宿主半侧把“记忆后端可替换”的口子挂成 Cordis 服�
 | `injectUserMemory` | boolean | `true` | 是否带上用户级 MEMORY.md |
 | `injectWorkspaceMemory` | boolean | `true` | 是否带上项目级 MEMORY.md |
 | `includeDailyLog` | boolean | `false` | 是否把今日工作日志也注入桌宠上下文 |
-| `maxCharsPerFile` | number | `3000` | 每个记忆文件注入截断上限（各自独立，非总量封顶） |
+| `maxCharsPerFile` | number | `3000` | 每个记忆文件注入截断上限（各自独立，非总量） |
 | `systemHeading` | string | `【主会话长期记忆】` | 注入段落标题 |
 | `captureEnabled` | boolean | `true` | 是否把桌宠问答落进桥接 JSONL 缓存 |
 | `captureFile` | string | `""` | 缓存文件路径；留空走默认 storages 目录 |
