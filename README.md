@@ -4,7 +4,7 @@
 
 **主会话长期记忆 ↔ dsh-pet 桌宠记忆的本地桥接插件**
 
-纯本地读写 · 不联网 · 自动提炼可选（默认关，不烧 token）
+纯本地读写 · 不联网 · 自动提炼可选（默认关，开启才调模型）
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![DSH: ≥0.2.0-rc.1](https://img.shields.io/badge/DSH-%E2%89%A50.2.0--rc.1-success.svg?labelColor=4D6BFE)](#依赖与前提)
@@ -69,7 +69,7 @@ dsh-pet 在宿主半侧把“记忆后端可替换”的口子挂成 Cordis 服�
 | `injectUserMemory` | boolean | `true` | 是否带上用户级 MEMORY.md |
 | `injectWorkspaceMemory` | boolean | `true` | 是否带上项目级 MEMORY.md |
 | `includeDailyLog` | boolean | `false` | 是否把今日工作日志也注入桌宠上下文 |
-| `maxCharsPerFile` | number | `3000` | 每个记忆文件注入截断上限（各自独立，非总量） |
+| `maxCharsPerFile` | number | `3000` | 每个记忆文件注入截断上限（各自独立，非总量封顶） |
 | `systemHeading` | string | `【主会话长期记忆】` | 注入段落标题 |
 | `captureEnabled` | boolean | `true` | 是否把桌宠问答落进桥接 JSONL 缓存 |
 | `captureFile` | string | `""` | 缓存文件路径；留空走默认 storages 目录 |
