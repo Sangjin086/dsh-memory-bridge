@@ -102,6 +102,26 @@ dsh-pet 在宿主半侧把“记忆后端可替换”的口子挂成 Cordis 服�
 - 配置库 `@deepseek-ai/schemastery` 为可选 peer：解析不到时插件自带兜底 schema，功能不受影响。
 - 模型库 `@deepseek-ai/dsh-llm` 为可选 peer（DSH host 内置，与 dsh-pet 同源）：仅自动提炼用到，拿不到时提炼静默降级，其余功能不受影响。
 
+## 目录结构
+
+```
+dsh-memory-bridge/
+├── package.json          # 包声明、dsh.bundle.patch、dsh.client 入口
+├── cordis.patch.yml      # 插件树插入行
+├── README.md
+├── CHANGELOG.md
+├── LICENSE
+└── lib/
+    ├── index.js          # host 半侧入口：provider 注册、攒批队列、设置挂载、route 注册
+    ├── schema.js         # 配置 schema 与默认值（schemastery + 兜底实现）
+    ├── paths.js          # DSH_HOME / 工作区探测、记忆路径解析、启动留痕
+    ├── recall.js         # 主 → 桌召回：组装注入桌宠 system 的记忆文本块
+    ├── retrieval.js      # 本地检索：切段 + bigram Dice 相似度打分
+    ├── capture.js        # 桌 → 主落盘：JSONL 缓存轮换写入、流水自动提炼
+    ├── http.js           # 设置读写 route 的信任栅栏与 JSON 收发辅助
+    └── client.js         # client 半侧：设置页「记忆桥接」分区（React 手写）
+```
+
 ## 许可
 
 [MIT License](./LICENSE)，代码可自由使用与修改。
