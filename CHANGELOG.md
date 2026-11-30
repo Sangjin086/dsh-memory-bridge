@@ -1,5 +1,9 @@
 # 更新日志
 
+## v0.4.5
+
+- 修正 `engines.dsh` 与可选 peerDependencies `@deepseek-ai/dsh-llm` 的版本范围：补显式预发布分支，避免 0.2.x 后续 rc 构建被 semver 静默排除；上界挡在 0.3.0 之前。
+
 ## v0.4.4
 
 - 修复已知 bug。
