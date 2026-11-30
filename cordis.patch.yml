@@ -3,8 +3,9 @@
 # （`dsh plugin --profile desktop add <本包路径>` 或把本包拷入 node_modules 并登记
 # package.json dependencies 后即可）。
 #
-# 本插件只在宿主（host）半侧运行：通过 dsh-pet 暴露的 `petApi7340.memory.register`
-# 注册第三方记忆后端。不注册浏览器半侧界面。
+# 本插件分宿主（host）与浏览器（client）两个半侧：
+# - host：通过 dsh-pet 暴露的 `petApi7340.memory.register` 注册第三方记忆后端；
+# - client：自带设置页「记忆桥接」，入口见 package.json 的 dsh.client 与 lib/client.js。
 - insert:
     - id: memory-bridge
       name: dsh-memory-bridge
