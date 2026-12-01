@@ -1,5 +1,10 @@
 # 更新日志
 
+## v0.5.0
+
+- 设置读写路由接入 DSH 宿主连接级准入校验（#603 请求闸门）：handler 开头先问 `connection.admit`（0.2.3+）或 `connection.requestRejection`（0.1.x–0.2.2），拿不到闸门时 fail closed 拒绝，随后才走原有的请求头同源栅栏，两道防线叠加。
+- 保留现有 `dsh.engines.dsh` 版本区间不变：接入准入校验后旧宿主同样安全（本机 DSH 0.2.2-rc.5 实测走 `requestRejection` 分支）。
+
 ## v0.4.5
 
 - 修正 `engines.dsh` 与可选 peerDependencies `@deepseek-ai/dsh-llm` 的版本范围：补显式预发布分支，避免 0.2.x 后续 rc 构建被 semver 静默排除；上界挡在 0.3.0 之前。
