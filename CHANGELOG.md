@@ -1,5 +1,9 @@
 # 更新日志
 
+## v0.5.1
+
+- 修复 dsh-pet 0.4.11 下 DSH 设置页保存失败：注册给桌宠的记忆后端 provider 对象漏传 `name`，被宿主 `validateMemoryProvider` 的非空字符串校验拦下，effect 注册阶段抛 `TypeError: provider memory-bridge 的 name 必须是非空字符串` 中断，后续设置面挂载与设置读写路由都未执行。provider 补上展示名 `name: '记忆桥接'`。
+
 ## v0.5.0
 
 - 设置读写路由接入 DSH 宿主连接级准入校验（#603 请求闸门）：handler 开头先问 `connection.admit`（0.2.3+）或 `connection.requestRejection`（0.1.x–0.2.2），拿不到闸门时 fail closed 拒绝，随后才走原有的请求头同源栅栏，两道防线叠加。
