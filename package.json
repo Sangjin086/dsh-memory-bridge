@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory-bridge",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "主会话长期记忆（memory-palace 管理的 Markdown）与 dsh-pet 桌宠记忆之间的桥接：对话前按话题自动检索相关记忆段落注入桌宠上下文；桌宠问答落一份桥接缓存回传主会话侧，可选攒批自动提炼成 pet-memory.md；全部行为可在 DSH 插件设置页调整。",
   "type": "module",
   "main": "lib/index.js",
